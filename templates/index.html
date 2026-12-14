@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit Classifier | Decision Tree + Flask</title>
+  <style>
+    :root { --ink:#1F2933; --muted:#6B7A8D; --line:#E3E8EF; --green:#2E7D32;
+            --red:#C62828; --bg:#F4F6F9; }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:40px 16px; background:var(--bg); color:var(--ink);
+           font-family: "Segoe UI", system-ui, Arial, sans-serif; }
+    .page { max-width: 640px; margin: 0 auto; }
+    header { text-align:center; margin-bottom:22px; }
+    header h1 { margin:0 0 6px; font-size:26px; letter-spacing:-0.2px; }
+    header p { margin:0; color:var(--muted); font-size:14px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px;
+            padding:24px; box-shadow:0 1px 2px rgba(31,41,51,.05); }
+    .card + .card { margin-top:18px; }
+    h2 { font-size:16px; margin:0 0 16px; }
+    label { display:block; margin-bottom:14px; font-size:14px; font-weight:600; }
+    .hint { display:block; font-weight:400; color:var(--muted); font-size:12.5px;
+            margin-top:2px; }
+    input { width:100%; margin-top:6px; padding:10px 12px; font-size:15px;
+            border:1px solid var(--line); border-radius:8px; background:#FBFCFD; }
+    input:focus { outline:none; border-color:#2F6FB5; background:#fff; }
+    button { width:100%; margin-top:6px; padding:12px; font-size:15px; font-weight:600;
+             color:#fff; background:#2F6FB5; border:0; border-radius:8px; cursor:pointer; }
+    button:hover { background:#255A95; }
+    .result h2 { color:var(--green); }
+    .fruit { font-size:30px; font-weight:700; margin:0 0 14px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    td { padding:8px 0; border-bottom:1px solid var(--line); }
+    td:first-child { color:var(--muted); }
+    td:last-child { text-align:right; font-weight:600; }
+    tr:last-child td { border-bottom:0; }
+    .error { border-left:4px solid var(--red); }
+    .error h2 { color:var(--red); margin-bottom:6px; }
+    .error p { margin:0; font-size:14px; }
+    footer { margin-top:20px; text-align:center; color:var(--muted); font-size:12.5px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Fruit Classifier</h1>
+      <p>Decision Tree Classifier served with Flask &middot; CS-344L Lab 12</p>
+    </header>
+    <form method="POST" class="card">
+      <h2>Enter the fruit measurements</h2>
+      <label>Sweetness
+        <span class="hint">Rating from 0 to 10</span>
+        <input type="number" name="sweetness" step="any"
+               value="{{ form.sweetness if form else '' }}" required>
+      </label>
+      <label>Sourness
+        <span class="hint">Rating from 0 to 10</span>
+        <input type="number" name="sourness" step="any"
+               value="{{ form.sourness if form else '' }}" required>
+      </label>
+      <label>Weight
+        <span class="hint">Between 50 g and 300 g</span>
+        <input type="number" name="weight_g" step="any"
+               value="{{ form.weight_g if form else '' }}" required>
+      </label>
+      <button type="submit">Predict</button>
+    </form>
+    {% if result %}
+    <div class="card result">
+      <h2>Prediction</h2>
+      <p class="fruit">{{ result.fruit }}</p>
+      <table>
+        <tr><td>Sweetness</td><td>{{ result.sweetness }}</td></tr>
+        <tr><td>Sourness</td><td>{{ result.sourness }}</td></tr>
+        <tr><td>Weight</td><td>{{ result.weight_g }} g</td></tr>
+        <tr><td>Model test accuracy</td><td>{{ "%.2f"|format(accuracy) }}%</td></tr>
+      </table>
+    </div>
+    {% endif %}
+    {% if error %}
+    <div class="card error">
+      <h2>Invalid input</h2>
+      <p>{{ error }}</p>
+    </div>
+    {% endif %}
+    <footer>
+      Trained on 24 fictional records &middot; test accuracy {{ "%.2f"|format(accuracy) }}%
+    </footer>
+  </div>
+</body>
+</html>
